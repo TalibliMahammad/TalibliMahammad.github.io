@@ -1,0 +1,168 @@
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Mahammad Talibli — Front-End Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:inherit}
+:root{box-sizing:border-box;--bg:#05030f;--ink:#ecebff;--muted:#a9a6d6;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--a:#8b5cf6;--b:#22d3ee;--c:#f472b6;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:radial-gradient(60% 50% at 15% 10%,rgba(139,92,246,.28),transparent 60%),radial-gradient(50% 45% at 85% 25%,rgba(34,211,238,.16),transparent 60%),radial-gradient(60% 50% at 60% 95%,rgba(244,114,182,.18),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;padding:env(safe-area-inset-top,0px) 20px 0;background:rgba(5,3,15,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1100px;margin:auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:700;letter-spacing:.08em;background:linear-gradient(90deg,var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap;transition:color .2s}
+.links a:hover{color:var(--ink)}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+section{padding:90px 0}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 8px}
+h2 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:0 0 34px;max-width:640px}
+#hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:110px}
+.hi{color:var(--b);letter-spacing:.3em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1.05;margin:14px 0}
+h1 span{background:linear-gradient(90deg,var(--a),var(--b),var(--c));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200% center}}
+.role{font-size:clamp(1.1rem,3vw,1.6rem);min-height:2.2em;color:var(--ink)}
+.role::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--b);margin-left:4px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tag{max-width:600px;margin:8px auto 28px;color:var(--muted)}
+.btn{display:inline-block;padding:12px 26px;margin:6px;border-radius:999px;font-weight:600;text-decoration:none;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 8px 30px -8px var(--a);transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 14px 40px -14px var(--a)}
+.card h3{margin:0 0 6px;font-size:1.1rem}
+.card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.badge{font-size:.72rem;padding:3px 10px;border-radius:999px;background:rgba(34,211,238,.15);color:var(--b);margin-left:6px;vertical-align:middle}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;text-align:center}
+.stat b{display:block;font-size:2.4rem;background:linear-gradient(90deg,var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{color:var(--muted)}
+.chip{display:inline-block;padding:6px 13px;margin:4px 4px 0 0;border:1px solid var(--line);border-radius:999px;font-size:.85rem;background:rgba(255,255,255,.05)}
+.chip.new{border-style:dashed;color:var(--b)}
+.about{display:grid;gap:30px;grid-template-columns:1.4fr 1fr;align-items:start}
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:24px}
+.tl>div{position:relative;margin-bottom:26px}
+.tl>div::before{content:"";position:absolute;left:-33px;top:7px;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 14px var(--a)}
+.tl b{display:block}.tl small{color:var(--b)}.tl p{margin:4px 0 0;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.contact{text-align:center}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px 50px}
+@media(max-width:760px){.about{grid-template-columns:1fr}.links a:nth-child(n+4){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<nav><div class="nav-in"><div class="logo">MT</div>
+<div class="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div></div></nav>
+
+<main>
+<section id="hero"><div class="wrap">
+<div class="hi">Hello, world</div>
+<h1>I’m <span>Mahammad Talibli</span></h1>
+<div class="role" id="role"></div>
+<p class="tag">Based in Baku, Azerbaijan. I turn ideas into clean, responsive interfaces, and I keep leveling up every single day.</p>
+<a class="btn" href="#projects">See my work</a><a class="btn ghost" href="#contact">Get in touch</a>
+</div></section>
+
+<section id="about"><div class="wrap reveal">
+<h2>About <span>me</span></h2>
+<p class="sub">Self-taught, persistent, and curious. I learn by building.</p>
+<div class="about">
+<div class="card"><p style="color:var(--ink)">I’m a front-end developer who enjoys turning real problems into working products. I’ve built dashboards, e-commerce systems, and API-driven apps from the first line of code to a polished interface, and I care about clean structure, readable code, and details users actually notice.</p>
+<p>I’m currently deepening my TypeScript and TanStack Query skills, practicing with Material UI and Chakra UI, and sharpening my English every day. My next goal is to grow into a confident full-stack developer.</p></div>
+<div class="card"><h3>What drives me</h3><span class="chip">Consistency</span><span class="chip">Clean code</span><span class="chip">Honesty</span><span class="chip">Curiosity</span><span class="chip">Teamwork</span></div>
+</div>
+<div class="stats">
+<div class="stat"><b data-n="3">0</b><small>flagship projects</small></div>
+<div class="stat"><b data-n="6">0</b><small>certifications</small></div>
+<div class="stat"><b data-n="10">0</b><small>core technologies</small></div>
+</div></div></section>
+
+<section id="skills"><div class="wrap reveal">
+<h2>My <span>toolkit</span></h2>
+<p class="sub">What I use to design, build, and ship interfaces.</p>
+<div class="grid">
+<div class="card"><h3>Languages</h3><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript (ES6+)</span><span class="chip">TypeScript</span></div>
+<div class="card"><h3>Frameworks &amp; Libraries</h3><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Redux</span><span class="chip">TanStack</span><span class="chip">Tailwind CSS</span><span class="chip">Axios</span></div>
+<div class="card"><h3>Practices</h3><span class="chip">Responsive design</span><span class="chip">Component architecture</span><span class="chip">API integration</span><span class="chip">Form validation (Yup)</span><span class="chip">Git &amp; GitHub</span></div>
+<div class="card"><h3>Currently exploring</h3><span class="chip new">Material UI</span><span class="chip new">Chakra UI</span><span class="chip new">Node.js</span><span class="chip new">SQL</span><span class="chip new">React Native</span></div>
+</div></div></section>
+
+<section id="projects"><div class="wrap reveal">
+<h2>Featured <span>projects</span></h2>
+<p class="sub">Personal projects built to learn, practice, and push my limits.</p>
+<div class="grid">
+<div class="card"><h3>AI-Powered Admin Dashboard</h3><p>A dashboard with an AI-integrated module, hybrid authentication (Firebase + LocalStorage), and fluid navigation, built around reusable components.</p><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Shadcn/UI</span></div>
+<div class="card"><h3>Atmosphera: Weather Analytics</h3><p>A clean weather platform that turns real-time API data into a responsive, modern interface with optimized component updates.</p><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Real-time APIs</span></div>
+<div class="card"><h3>E-commerce Management System</h3><p>Dynamic product listing, advanced filtering, and responsive state management with validated forms.</p><span class="chip">React</span><span class="chip">Redux</span><span class="chip">Tailwind</span><span class="chip">Yup</span></div>
+<div class="card"><h3>Modular Admin Panel<span class="badge">in progress</span></h3><p>A module-based admin core: a registry of modules, role-aware menus, and super-admin switches that turn features on and off per project.</p><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">TanStack</span></div>
+</div></div></section>
+
+<section id="journey"><div class="wrap reveal">
+<h2>My <span>journey</span></h2>
+<p class="sub">One step at a time, always moving forward.</p>
+<div class="about">
+<div class="tl">
+<div><small>2024</small><b>Foundations</b><p>Completed Meta and IBM courses covering front-end basics, modern JavaScript, advanced React, and building scalable React apps.</p></div>
+<div><small>2025</small><b>First team experience</b><p>Contributed to UI components, bug fixes, and page navigation on a live product at a startup, working in an existing codebase with senior teammates.</p></div>
+<div><small>Now</small><b>Leveling up</b><p>Building a modular admin system, mastering TypeScript, TanStack Query, and UI libraries, and improving my English daily.</p></div>
+</div>
+<div class="card"><h3>Certifications</h3>
+<span class="chip">Intro to Front-End Dev, Meta</span><span class="chip">Programming with JavaScript, Meta</span><span class="chip">Advanced React, Meta</span><span class="chip">Developing React Apps, IBM</span><span class="chip">Project Management, Google</span><span class="chip">Professional Communication, LinkedIn Learning</span></div>
+</div></div></section>
+
+<section id="contact"><div class="wrap reveal contact">
+<h2>Let’s <span>connect</span></h2>
+<p class="sub" style="margin:0 auto 24px">Open to junior front-end opportunities, internships, and collaborations.</p>
+<!-- TODO: replace the # links with real GitHub and LinkedIn URLs -->
+<a class="btn" href="mailto:mahammadTalibli@outlook.com">Say hello</a><a class="btn ghost" href="#">GitHub</a><a class="btn ghost" href="#">LinkedIn</a>
+</div></section>
+</main>
+<footer>© <span id="yr"></span> Mahammad Talibli · Built under the stars ✦</footer>
+
+<script>
+const cv=document.getElementById('sky'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,D=Math.min(devicePixelRatio||1,2),stars=[],mx=0,my=0,T=0,shoot=null;
+function size(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+stars=Array.from({length:Math.min(280,Math.floor(W*H/5500))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6.28,s:Math.random()*1.5+.5,d:Math.random()*.9+.1}));if(reduce)frame()}
+addEventListener('resize',size);
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const fills=['rgba(139,92,246,.30)','rgba(34,211,238,.24)','rgba(244,114,182,.22)'],lines=['rgba(167,139,250,.85)','rgba(34,211,238,.75)','rgba(244,114,182,.75)'];
+function frame(){T+=.016;cx.clearRect(0,0,W,H);
+for(const s of stars){const a=.45+.55*Math.sin(T*s.s+s.p),x=(s.x-mx*30*s.d+W)%W,y=(s.y-my*30*s.d+H)%H;cx.globalAlpha=Math.max(.12,a);cx.fillStyle=s.r>1.2?'#cfe8ff':'#fff';cx.beginPath();cx.arc(x,y,s.r,0,6.283);cx.fill()}
+cx.globalAlpha=1;
+if(!reduce&&!shoot&&Math.random()<.004)shoot={x:Math.random()*W*.8,y:Math.random()*H*.4,v:9+Math.random()*5,l:0};
+if(shoot){const g=cx.createLinearGradient(shoot.x,shoot.y,shoot.x-90,shoot.y-45);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');cx.strokeStyle=g;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(shoot.x,shoot.y);cx.lineTo(shoot.x-90,shoot.y-45);cx.stroke();shoot.x+=shoot.v;shoot.y+=shoot.v*.5;if(++shoot.l>55)shoot=null}
+for(let i=0;i<3;i++){const base=H*(.74+i*.06),pts=[];
+for(let x=0;x<=W+10;x+=10)pts.push([x,base+Math.sin(x*.0045*(1+i*.5)+T*(.7+i*.3)+i*2)*(22+i*8)+Math.sin(x*.012-T*.9)*7]);
+cx.beginPath();pts.forEach(([x,y],k)=>k?cx.lineTo(x,y):cx.moveTo(x,y));cx.strokeStyle=lines[i];cx.lineWidth=1.3;cx.stroke();
+cx.lineTo(W+10,H);cx.lineTo(0,H);cx.closePath();const g=cx.createLinearGradient(0,base-40,0,H);g.addColorStop(0,fills[i]);g.addColorStop(1,'rgba(5,3,15,0)');cx.fillStyle=g;cx.fill()}
+if(!reduce)requestAnimationFrame(frame)}
+size();frame();
+
+const roles=['Front-End Developer','React & TypeScript Enthusiast','Interface Builder','Lifelong Learner'],el=document.getElementById('role');
+let ri=0,ci=0,del=false;
+function type(){const w=roles[ri];el.textContent=w.slice(0,ci);
+if(!del&&ci<w.length){ci++;setTimeout(type,70)}else if(!del){del=true;setTimeout(type,1400)}else if(ci>0){ci--;setTimeout(type,35)}else{del=false;ri=(ri+1)%roles.length;setTimeout(type,300)}}
+reduce?el.textContent=roles[0]:type();
+
+function count(n){const t=+n.dataset.n;let i=0;const id=setInterval(()=>{n.textContent=++i;if(i>=t)clearInterval(id)},120)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(n=>io.observe(n));
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
